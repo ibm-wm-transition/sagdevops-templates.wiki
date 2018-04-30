@@ -9,3 +9,5 @@ Each template in the library can serve one or more purposes:
 * A template can be used as a starting point and/or as a reference to implement a custom template.
 * A template can be used to build a Docker image
 * One or more templates can be combined into a new custom multi-layer composite template.
+
+Next: [[Importing template library]]
