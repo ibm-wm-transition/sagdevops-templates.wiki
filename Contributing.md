@@ -24,4 +24,4 @@ Requirements:
 2. Internet access
 3. GitHub account
 
-Next: Setting up dev environment
+Next: [[Setting up dev environment]]
