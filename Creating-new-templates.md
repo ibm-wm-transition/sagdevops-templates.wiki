@@ -24,8 +24,6 @@ provision:
 
 ```
 
-## Authoring the template.yaml
-
 Add the `docker-compose.yml` file that meets your requirements. The minimal content:
 
 ```yaml
