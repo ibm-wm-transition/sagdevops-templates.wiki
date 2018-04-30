@@ -9,3 +9,9 @@ ant boot -Daccept.license=true
 ant up
 ```
 
+When the above process is completed 
+* `sagdevops-cc-server/library/templates` folder contains all default templates source code
+* All default templates are imported into your Command Central server and are ready to be used
+
+Next: [[Using default templates]]
+
