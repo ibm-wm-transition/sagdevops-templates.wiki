@@ -27,3 +27,4 @@ docker-compose logs -f
 
 Your dev environment is ready!
 
+Next: try [[Running existing templates]]
