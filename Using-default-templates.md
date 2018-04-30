@@ -1,1 +1,1 @@
-> Please see each template README.md for specific details
+Please see README.md in each template folder for details
