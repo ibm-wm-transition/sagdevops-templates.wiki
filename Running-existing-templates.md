@@ -16,3 +16,5 @@ Modify the template properties in `env.properties` file to customize the behavio
 Re-run the template `docker-compose run --rm provision`
 
 To clean up the test environment run `docker-compose down`
+
+Next: [[Creating new templates]]
