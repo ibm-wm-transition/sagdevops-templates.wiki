@@ -18,4 +18,6 @@ sagcc exec templates composite apply <TEMPLATE_ALIAS> nodes=<NODE_ALIAS> \
   --sync-job --wait 360
 ```
 
-> Please see README.md in each template folder for details
+> Please see README.md in each template folder for details, For example [sag-um-server](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-um-server)
+
+
