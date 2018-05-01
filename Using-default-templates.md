@@ -33,8 +33,8 @@ sagcc exec templates composite apply <TEMPLATE_ALIAS> nodes=<NODE_ALIAS> \
 * Add new Runtime layer
   * Select type of the layer
   * Select product and fix repositories
-  * Select exactly one node on which to provision Univesal Messaging Realm server
+  * Select exactly one node on which to provision the layer runtimes
   * Review and adjust optional parameters as needed
   * Finish the wizard
   * Wait until provision jobs complete. Optionally use Jobs view to monitor
-* Add another Runtime layer as needed
+* Add additional Runtime layers as needed to build the stack
