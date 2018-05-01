@@ -26,7 +26,7 @@ When the above process completes
 ## Importing individual template file
 
 * Navigate to the library [templates](https://github.com/SoftwareAG/sagdevops-templates/tree/release/102apr2018/templates) subfolder
-* Click on the template.yaml file and Raw button. For example [um-server-server.yaml](https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml)
+* Click on the template.yaml file and Raw button. For example [sag-um-server/template.yaml](https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml)
 * Download the using its url, e.g. `curl -O https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml`
 * Import the template by running `sagcc exec templates composite import -i template.yaml overwrite=true`
 * Check the list of imported templates `sagcc list templates composite`
