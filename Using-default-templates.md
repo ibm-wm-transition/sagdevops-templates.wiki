@@ -1,1 +1,20 @@
-Please see README.md in each template folder for details
+## Applying template using Command Central CLI
+
+Use one of these templates to register a target installation *node*:
+
+* [New local node](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-spm-boot-local)
+* [New remote Linux node](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-spm-boot-ssh)
+* [New remote Windows node](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-spm-boot-winrm)
+* [Existing remote node](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-spm-connect)
+
+Apply one of the runtime templates into this node. Make sure you match product and fix repositories with the release version of the target node
+
+```bash
+sagcc exec templates composite apply <TEMPLATE_ALIAS> nodes=<NODE_ALIAS> \
+  repo.product=<PRODUCT_REPO_NAME> \
+  repo.fix=<FIX_REPO_NAME> \
+  [... other required parameters defined in the template]
+  --sync-job --wait 360
+```
+
+> Please see README.md in each template folder for details
