@@ -20,4 +20,21 @@ sagcc exec templates composite apply <TEMPLATE_ALIAS> nodes=<NODE_ALIAS> \
 
 > Please see README.md in each template folder for details, For example [sag-um-server](https://github.com/SoftwareAG/sagdevops-templates/tree/master/templates/sag-um-server/README.md)
 
+## Creating a new stack using Web UI
 
+* Open Command Central Web UI Stacks
+* Add new stack by clicking `(+)` icon
+* Add new Infrastructure layer
+  * Select type of the layer
+  * Choose the operating system and available bootstrap installer for it
+  * Provide required additional parameters
+  * Finish the wizard
+  * Wait until provision jobs complete. Optionally use Jobs view to monitor
+* Add new Runtime layer
+  * Select type of the layer
+  * Select product and fix repositories
+  * Select exactly one node on which to provision Univesal Messaging Realm server
+  * Review and adjust optional parameters as needed
+  * Finish the wizard
+  * Wait until provision jobs complete. Optionally use Jobs view to monitor
+* Add another Runtime layer as needed
