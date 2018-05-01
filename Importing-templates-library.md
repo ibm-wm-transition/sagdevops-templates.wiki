@@ -22,7 +22,6 @@ When the above process completes
 * Navigate to templates/<templateName> subfolder
 * Import the template by running `sagcc exec templates composite import -i template.yaml overwrite=true`
 * Check the list of imported templates `sagcc list templates composite`
-```
 
 ## Importing individual template file
 
