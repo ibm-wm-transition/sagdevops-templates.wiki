@@ -61,7 +61,7 @@ services:
       sagcc add landscape nodes alias=${COMPOSE_PROJECT_NAME} url="${COMPOSE_PROJECT_NAME}_node_1" -e OK --wait-for-cc &&
       sagcc list landscape nodes ${COMPOSE_PROJECT_NAME} -e ONLINE &&
       echo "Apply the template ..." &&
-      sagcc exec templates composite apply sag-mytemplate -e DONE --sync-job -i env.properties nodes=${COMPOSE_PROJECT_NAME} repo.product=products repo.fix=fixes
+      sagcc exec templates composite apply ${COMPOSE_PROJECT_NAME} -e DONE --sync-job -i env.properties nodes=${COMPOSE_PROJECT_NAME} repo.product=products repo.fix=fixes
       '
 ```
 
