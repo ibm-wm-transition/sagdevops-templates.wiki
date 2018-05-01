@@ -33,7 +33,7 @@ sagcc list templates composite
 
 * Browse to the template.yaml file you want to import and click on the Raw button. For example [sag-um-server/template.yaml](https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml)
 * Download the file using its URL displayed in the browser address bar, e.g. 
-`bash
+```bash
 curl -O https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml
 ```
 * Import the template by running 
