@@ -25,15 +25,14 @@ When the above process completes
 sagcc exec templates composite import -i template.yaml overwrite=true
 ```
 * Check the list of imported templates 
-`bash
+```bash
 sagcc list templates composite
 ```
 
 ## Importing individual template file
 
-* Navigate to the library [templates](https://github.com/SoftwareAG/sagdevops-templates/tree/release/102apr2018/templates) subfolder
-* Click on the template.yaml file and Raw button. For example [sag-um-server/template.yaml](https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml)
-* Download the using its url, e.g. 
+* Browse to the template.yaml file you want to import and click on the Raw button. For example [sag-um-server/template.yaml](https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml)
+* Download the file using its URL displayed in the browser address bar, e.g. 
 `bash
 curl -O https://raw.githubusercontent.com/SoftwareAG/sagdevops-templates/release/102apr2018/templates/sag-um-server/template.yaml
 ```
