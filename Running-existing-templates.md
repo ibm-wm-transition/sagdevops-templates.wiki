@@ -1,20 +1,26 @@
-To test run an existing template, for example, `sag-um-server`, run `provision` service
-from the templates/sag-um-server folder like this:
+## Applying a template from the library
+
+To run an existing template run `./provisionw <TEMPLATE_ALIAS>` from the root of the project. For example:
 
 ```bash
-cd templates/sag-um-server
-export CC_SERVER=cc
-docker-compose run --rm provision
+./provisionw sag-um-server
 ```
+> NOTE templates/<templateAlias>/env.properties is used to provide required parameters or customize optional parameters.
 
-Use Command Central Web UI Jobs view to monitor provisioning process.
+The command tails CCE and target node default logs during the template application process. In addition to that, you can use Command Central Web UI Jobs view to monitor the progress and view other logs.
 
-To tail logs run `docker-compose logs -f` from a separate shell window.
+## Making and testing changes
 
-Modify the template properties in `env.properties` file to customize the behavior. 
+You can modify the templates/<templateAlias>/template.yaml or templates/<templateAlias>/env.properties and re-run the `./provisionw <templateAlias>` command. The environment is preserved between the runs.
 
-Re-run the template `docker-compose run --rm provision`
+If you need to perform a completely clean application, clean up the environment and re-run `./provisionw`.
 
-To clean up the test environment run `docker-compose down`
+## Cleaning up
+
+To clean up the environment run:
+
+```bash
+docker-compose down
+```
 
 Next: [[Creating new templates]]
