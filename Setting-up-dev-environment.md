@@ -1,4 +1,4 @@
-> This progress is currently supported for 10.3 release development only!
+> The development is currently supported for 10.3 release only. Older releases will be added soon
 
 Get the source code from the *develop* branch:
 
