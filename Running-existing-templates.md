@@ -25,31 +25,25 @@ To clean up the environment run:
 docker-compose down
 ```
 
-##  Importing and testing the template on a remote test environment
+##  Importing and applying the template on a remote test environment
 
-First, point your client tooling to a remote Command Central server
+First, point your client tooling to a remote Command Central server:
 
 ```bash
 export CC_SERVER=https://CCEHOST:8091/cce
 export CC_PASSWORD=****
 ```
 
-Import the latest version of the template using `/src/templates/<templateAlias>/template.yaml` path:
+Then import and apply the template, specifying all required parameters:
 
 ```bash
-./sagccw exec templates composite import -i /src/templates/sag-um-server/template.yaml overwrite=true
-```
-
-Apply the template passing any required parameters, e.g.
-
-```bash
-./sagccw exec templates composite apply sag-um-server --sync-job nodes=test1 repo.product=products-10.2 repo.fix=fixes-10.2
+./applyw sag-um-server nodes=bgninjabvt03 repo.product=webMethods-10.2_GA repo.fix=GA_Fix_Repo
 ```
 
 > NOTE: You can point to any .properties file in your project using /src/path/to/properties/file
 
 ```bash
-./sagccw exec templates composite apply sag-um-server --sync-job -i /src/path/to/properties/file
+./applyw sag-um-server -i /src/path/to/properties/file
 ```
 
 Next: [[Creating new templates]]
