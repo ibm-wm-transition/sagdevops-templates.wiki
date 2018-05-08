@@ -12,6 +12,7 @@ an the closest internal repository host:
 
 ```bash
 export REPO_HOST=aquarius-dae.eur.ad.sag
+docker-compose pull cc
 docker-compose up -d cc
 ```
 
