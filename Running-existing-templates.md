@@ -1,4 +1,4 @@
-## Test a template from the library locally
+## Testing an existing template locally
 
 To run an existing template run provision wrapper script `./provisionw <TEMPLATE_ALIAS>` from the root of the project. 
 For example to provision sag-um-server template to a dev node run:
