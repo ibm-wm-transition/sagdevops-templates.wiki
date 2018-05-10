@@ -7,7 +7,7 @@ For example to provision sag-um-server template to a dev node run:
 ./provisionw sag-um-server
 ```
 
-> Use `templates/<templateAlias>/env.properties` is to provide required parameters or customize optional parameters.
+> Use `templates/<templateAlias>/env.properties` to provide required parameters or customize optional parameters.
 
 The above command tails CCE and target node default logs during the template application process. In addition to that, you can use Command Central Web UI Jobs view to monitor the progress and view other logs.
 
