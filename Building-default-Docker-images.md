@@ -82,4 +82,4 @@ a13b7d2b1c4f        myregistry:5000/softwareag/um:10.2                          
 ```
 Your container is up and running!
 
-Next: [Customizing Docker images]
+Next: [[Enabling Docker build support]]
