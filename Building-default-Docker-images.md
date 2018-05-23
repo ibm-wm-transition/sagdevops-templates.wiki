@@ -70,7 +70,7 @@ docker push myregistry:5000/softwareag/um:10.2
 Run the container on another Docker host using your registry image:
 
 ```bash
-docker run -d -p 9000:9000 -p 8092:8092 -e CC_AUTO_REGISTER=0  myregistry:5000/softwareag/um:10.2
+docker run -d -p 9000:9000 -e CC_AUTO_REGISTER=0  myregistry:5000/softwareag/um:10.2
 ```
 
 Check running container status and ports
@@ -82,3 +82,4 @@ a13b7d2b1c4f        myregistry:5000/softwareag/um:10.2                          
 ```
 Your container is up and running!
 
+Next: [Customizing Docker images]
