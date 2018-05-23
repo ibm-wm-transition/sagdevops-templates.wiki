@@ -1,6 +1,6 @@
 ## Getting ready
 
-> NOTE: all template modules that include Dockerfile allow to build Docker images
+> IMPORTANT: all templates that include Dockerfile allow to build default Docker images
 
 Make sure you have cloned source code repository with the default templates:
 
@@ -81,5 +81,4 @@ CONTAINER ID        IMAGE                                                       
 a13b7d2b1c4f        myregistry:5000/softwareag/um:10.2                                     "/bin/sh -c $SAG_HOM…"   4 seconds ago       Up 3 seconds        0.0.0.0:8092->8092/tcp, 0.0.0.0:9000->9000/tcp, 8093/tcp                              stoic_bartik
 ```
 Your container is up and running!
-
 
