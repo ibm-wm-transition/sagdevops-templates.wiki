@@ -4,6 +4,6 @@
 4. [[Contributing]]
 5. [[Setting up dev environment]]
 6. [[Running existing templates]]
-7. [[Building default Docker images]]
-8. [[Creating new templates]]
-
+7. [[Creating new templates]]
+8. [[Building default Docker images]]
+9. [[Enabling Docker build support]]
