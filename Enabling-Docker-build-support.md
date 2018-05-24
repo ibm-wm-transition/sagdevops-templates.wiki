@@ -41,6 +41,14 @@ COPY --from=builder $SAG_HOME/ $SAG_HOME/
 # ENTRYPOINT $SAG_HOME/entrypoint.sh
 ```
 
+> IMPORTANT: The Command Central Builder image `$TAG` controls the target release of your product image
+
+Things to add:
+
+* ENV variables necessary for your product to run and allow customization
+* EXPOSE ports that your product runtime opens up
+* Required OS packages
+
 ## Adding entrypoint script
 
 Your container needs a script that will start the main container process. Such script may already exist.
@@ -64,3 +72,4 @@ Make sure the `entrypoint.sh` script is added and used in your Dockerfile
 ADD entrypoint.sh $SAG_HOME/
 ENTRYPOINT $SAG_HOME/entrypoint.sh
 ```
+
