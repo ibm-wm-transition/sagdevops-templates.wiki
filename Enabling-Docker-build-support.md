@@ -48,6 +48,7 @@ Things to add:
 * ENV variables necessary for your product to run and allow customization
 * EXPOSE ports that your product runtime opens up
 * Required OS packages
+* Healthchecks
 
 ## Adding entrypoint script
 
@@ -55,10 +56,17 @@ Your container needs a script that will start the main container process. Such s
 For example, for Common Platform based products it is `$SAG_HOME/profiles/<name>/bin/console.sh`
 However, you may want to provide customized startup script for your container.
 
+Things to handle within entrypoint script:
+
+* Processing $ENV variables and performing dynamic product re-configuration
+* Starting the main process
+* Redirecting logs to stdout, if this is not done via logging configuration
+
 Create `entrypoint.sh` file 
 
 ```bash
-# start and optional register SPM agent
+# required for managed containers!
+# start and optionally register this node SPM with $CC_SERVER if $CC_AUTO_REGISTER=1
 $SAG_HOME/register.sh
 
 # start the main java process
@@ -72,4 +80,5 @@ Make sure the `entrypoint.sh` script is added and used in your Dockerfile
 ADD entrypoint.sh $SAG_HOME/
 ENTRYPOINT $SAG_HOME/entrypoint.sh
 ```
+
 
