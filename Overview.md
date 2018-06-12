@@ -10,4 +10,6 @@ Each template in the library can serve one or more purposes:
 * A template can be used to build a Docker image
 * One or more templates can be combined into a new custom multi-layer composite template.
 
+> IMPORTANT: Most templates are developed and tested with Command Central 10.2 or later. See each template README.md for supported releases.
+
 Next: [[Importing templates library]]
