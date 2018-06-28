@@ -11,8 +11,10 @@ Initialize Command Central dev server for the target release, optionally pointin
 the closest internal repository host:
 
 ```bash
-. ./10.3.env
+export TAG=10.3
 export REPO_HOST=aquarius-dae.eur.ad.sag
+export REPO_PRODUCT=SuiteInt
+export REPO_FIX=QARepo
 
 docker-compose pull cc
 docker-compose up -d cc
