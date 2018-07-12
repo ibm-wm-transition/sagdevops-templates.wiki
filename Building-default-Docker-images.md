@@ -16,7 +16,7 @@ mirror server host with your target release product and fix repositories, for ex
 
 ```bash
 export REPO_HOST=aquarius-dae.eur.ad.sag
-export REPO_PRODUCT=SuiteInt
+export REPO_PRODUCT=SuiteTest
 export REPO_FIX=GA_Fix_Repo
 export TAG=10.3
 ```
