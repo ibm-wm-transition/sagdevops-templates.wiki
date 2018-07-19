@@ -12,13 +12,23 @@ cd sagdevops-templates
 ## Building the Builder
 
 The first step is to build your customized builder image. You want to point to the closest
-mirror server host with your target release product and fix repositories, for example:
+mirror server host with your target release product and fix repositories, as well as pick
+TAG's for Command Central server and node. For example:
 
 ```bash
-export REPO_HOST=aquarius-dae.eur.ad.sag
-export REPO_PRODUCT=SuiteTest
-export REPO_FIX=GA_Fix_Repo
+# The target release
 export TAG=10.3
+# Closet AQU server
+export REPO_HOST=aquarius-dae.eur.ad.sag
+# Product sandbox that must match the release $TAG
+export REPO_PRODUCT=SuiteTest
+# Fix repo that must includes fixes for the release $TAG
+export REPO_FIX=GA_Fix_Repo
+# Command Central node image tag, must match release $TAG
+export CC_NODE_IMAGE=daerepository03.eur.ad.sag:4443/ccdevops/commandcentral-node:10.3.0.0.44
+
+# Command Central server image tag, could be the same or NEWER that $TAG
+export CC_TAG=10.3.0.0.44
 ```
 
 Now build the builder image with 10.3 tag
