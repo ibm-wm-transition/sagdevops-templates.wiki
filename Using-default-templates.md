@@ -43,7 +43,8 @@ um.fixes                     	[wMFix.NUMRealmServer, wMFix.NUMspmBundles]
 
 > TIP: default values are used if the parameter is not specified when applying the template
 
-Apply the template onto the node defined above. Make sure you match product and fix repositories with the release version of the target node.
+Apply the template, passing `nodes`, `repo.product` and `repo.fix` system parameters in 
+addition to template specific parameters:
 
 ```bash
 sagcc exec templates composite apply <TEMPLATE_ALIAS> \
