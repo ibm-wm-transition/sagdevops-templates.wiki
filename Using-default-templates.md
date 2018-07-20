@@ -25,7 +25,7 @@ Get the list of template specific parameters:
 sagcc list templates composite properties <TEMPLATE_ALIAS>
 ```
 
-For example, the list of supported parameters by `sag-um-server` templates are:
+For example, the parameters supported by `sag-um-server` template are:
 
 ```bash
 sagcc list templates composite properties sag-um-server
