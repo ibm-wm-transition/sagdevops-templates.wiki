@@ -5,7 +5,7 @@
 Make sure you have cloned source code repository with the default templates using `develop` branch:
 
 ```bash
-git clone -b develop --recursive https://github.com/SoftwareAG/sagdevops-templates.git
+git clone -b develop https://github.com/SoftwareAG/sagdevops-templates.git
 cd sagdevops-templates
 ```
 
