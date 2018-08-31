@@ -25,10 +25,10 @@ export REPO_PRODUCT=SuiteTest
 # Fix repo that must includes fixes for the release $TAG
 export REPO_FIX=GA_Fix_Repo
 # Command Central node image tag, must match release $TAG
-export CC_NODE_IMAGE=daerepository03.eur.ad.sag:4443/ccdevops/commandcentral-node:10.3.0.0.44
+export CC_NODE_IMAGE=daerepository03.eur.ad.sag:4443/ccdevops/commandcentral-node:10.3
 
 # Command Central server image tag, could be the same or NEWER that $TAG
-export CC_TAG=10.3.0.0.44
+export CC_TAG=10.3
 ```
 
 Now build the builder image with 10.3 tag
