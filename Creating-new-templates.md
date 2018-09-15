@@ -2,7 +2,7 @@
 
 Let's create `sag-mytemplate` template!
 
-1. Create a new branch `git checkout -b sag-mytemplate`
+1. Fork this project and clone it locally
 2. Create a new folder for the template `mkdir templates/sag-mytemplate`
 3. Create a new `templates/sag-mytemplate/template.yaml` file with the initial minimal content like this:
 
@@ -35,3 +35,7 @@ provision:
 ```bash
 ./provisionw sag-mytemplate
 ```
+
+6. Commit to your forked repo
+7. Open pull request against the main repo
+
