@@ -3,7 +3,7 @@
 Get the source code from the *develop* branch:
 
 ```bash
-git clone -b develop --recursive https://github.com/SoftwareAG/sagdevops-templates.git
+git clone -b develop https://github.com/SoftwareAG/sagdevops-templates.git
 cd sagdevops-templates
 ```
 
