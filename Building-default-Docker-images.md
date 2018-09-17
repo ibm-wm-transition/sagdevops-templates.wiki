@@ -1,6 +1,19 @@
-## Getting ready
+> IMPORTANT: these instructions are for 10.3 release
 
-> IMPORTANT: these instructions are for under-development release 10.3 !!! They will be updated for a GA release.
+## Download Command Central Docker images
+
+1. Login to [Docker Store](https://store.docker.com)
+2. Check out [Command Central](https://store.docker.com/images/softwareag-commandcentral) image
+3. Verify you can access the images from your box:
+
+```bash
+docker login
+...
+
+docker pull store/softawreag/commandcentral-server:10.3
+```
+
+## Getting project source code
 
 Make sure you have cloned source code repository with the default templates using `develop` branch:
 
@@ -13,23 +26,45 @@ The first step is to build a custom Command Central Builder image for a specific
 
 ## Building the Builder using master repositories on Empower SDC
 
+> IMPORTANT: the machine must have access to the Empower SDC and you must have Empower credentials for product download
+
+Build base images for `10.3` release:
+
+```bash
+cd /path/to/sagdevops-templates/infrastructure
+
+TAG=10.3 \
+REPO_USERNAME=you@company.com \
+REPO_PASSWORD=empowerPassword \
+docker-compose -f docker-compose.yml -f 10.3.master.yml build
+...
+Successfully tagged softwareag/commandcentral-builder:10.3
+```
+
 Build base images for `10.1` release:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
-REPO_PRODUCT_URL=webM101 \
+TAG=10.1 \
 REPO_USERNAME=you@company.com \
 REPO_PASSWORD=empowerPassword \
-docker-compose -f docker-compose.yml -f master.yml build
+docker-compose -f docker-compose.yml -f 10.1.master.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
 
+List infrastructure images using `docker images` command.
+
+## Building the Builder using custom mirrors on your network
+
+TODO:
+
+
 ## Building the Builder using internal mirrors on AQU servers
 
-The first step is to build your customized builder image. Point to the closest
-mirror server host with your target release product and fix repositories. For example:
+Point to the closest internal mirror server host and a sandbox.
+For example, build infrastructure images for `10.3` release:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
@@ -41,7 +76,7 @@ docker-compose -f docker-compose.yml -f staging.yml build
 Successfully tagged softwareag/commandcentral-builder:10.3
 ```
 
-See newly created images using `docker images` command:
+List images using `docker images` command:
 
 ```bash
 docker images
@@ -57,7 +92,7 @@ centos                                                           7              
 
 ## Building product images
 
-Build container images using `docker-compose build` command, optionally specifying one or more container images to build. For example, to build Universal Messaging container image run:
+Build container images using `docker-compose build` command, optionally specifying one or more container images to build. For example, to build the Universal Messaging container image run:
 
 ```bash
 cd /path/to/sagdevops-templates/containers
@@ -129,7 +164,7 @@ See your container auto-registered in Command Central as a managed node availabl
 
 ```bash
 cd /path/to/sagdevops-templates/containers
-docker-compose push
+docker-compose push universal-messaging
 ```
 
 Next: [[Enabling Docker build support]]
