@@ -26,7 +26,9 @@ The first step is to build a custom Command Central Builder image for a specific
 
 ## Building the Builder using master repositories on Empower SDC
 
-> IMPORTANT: the machine must have access to the Empower SDC and you must have Empower credentials for product download
+> NOTE: Use this option if you plan to run Docker builds on a box that has internet access to Empower SDC
+
+> IMPORTANT: You must provide Empower SDC credentials and a URL accessible .zip file with Software AG licenses
 
 Build base images for `10.3` release by providing Empower SDC credentials and URL to a .zip file with Software AG license keys:
 
@@ -60,7 +62,26 @@ List infrastructure images using `docker images` command.
 
 ## Building the Builder using custom mirrors on your network
 
-TODO:
+> NOTE: Use this option if you plan to run Docker builds on a box that has access to Command Central MIRROR repositories
+
+> IMPORTANT: You must provide MIRROR repository URLs, credentials and a URL accessible .zip file with Software AG licenses
+
+
+```bash
+cd /path/to/sagdevops-templates/infrastructure
+
+TAG=10.3 \
+REPO_USERNAME=Administrator \
+REPO_PASSWORD=manage \
+REPO_PRODUCT_URL=http://CCHOST:8092/products-10.3/repository \
+REPO_FIX_URL=http://CCHOST:8092/fix-fixes-10.3/repository \
+CC_INSTALLER_URL=http://CCHOST:8090/cce/provisioning/bootstrap/installers \
+CC_INSTALLER=cc-def-10.3-fix1-lnxamd64 \
+LICENSES_URL=http://host/licenses.zip \
+docker-compose -f docker-compose.yml build
+...
+Successfully tagged softwareag/commandcentral-builder:10.3
+```
 
 
 ## Building the Builder using internal mirrors on AQU servers
