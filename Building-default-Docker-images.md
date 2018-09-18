@@ -28,7 +28,7 @@ The first step is to build a custom Command Central Builder image for a specific
 
 > IMPORTANT: the machine must have access to the Empower SDC and you must have Empower credentials for product download
 
-Build base images for `10.3` release:
+Build base images for `10.3` release by providing Empower SDC credentials and URL to a .zip file with Software AG license keys:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
@@ -36,6 +36,7 @@ cd /path/to/sagdevops-templates/infrastructure
 TAG=10.3 \
 REPO_USERNAME=you@company.com \
 REPO_PASSWORD=empowerPassword \
+LICENSES_URL=http://host/licenses.zip \
 docker-compose -f docker-compose.yml -f 10.3.master.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
