@@ -50,6 +50,7 @@ cd /path/to/sagdevops-templates/infrastructure
 TAG=10.1 \
 REPO_USERNAME=you@company.com \
 REPO_PASSWORD=empowerPassword \
+LICENSES_URL=http://host/licenses.zip \
 docker-compose -f docker-compose.yml -f 10.1.master.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
