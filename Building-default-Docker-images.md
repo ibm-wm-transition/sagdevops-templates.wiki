@@ -172,7 +172,7 @@ Open Command Central Web UI at https://`docker-compose port cc 8091`
 See your container auto-registered in Command Central as a managed node available for introspection.
 
 
-## Pushing containers to the registry
+## Pushing images to the Docker registry
 
 > IMPORTANT: create appropriate repositories on your Docker registry before you pushing images
 
