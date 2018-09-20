@@ -1,36 +1,38 @@
 > IMPORTANT: these instructions are for 10.3 release
 
-## Download Command Central Docker images
+## Download Command Central Docker images from Docker Store
 
 1. Login to [Docker Store](https://store.docker.com)
-2. Check out [Command Central](https://store.docker.com/images/softwareag-commandcentral) image
-3. Verify you can access the images from your box:
+2. Check out [Command Central](https://store.docker.com/images/softwareag-commandcentral) product
+3. Download the Command Central sever image to your box:
 
 ```bash
 docker login
 ...
 
-docker pull store/softawreag/commandcentral-server:10.3
+docker pull store/softwareag/commandcentral-server:10.3
 ```
 
 ## Getting project source code
 
-Make sure you have cloned source code repository with the default templates using `develop` branch:
+Make sure you have cloned source code repository using `develop` branch:
 
 ```bash
 git clone -b develop https://github.com/SoftwareAG/sagdevops-templates.git
 cd sagdevops-templates
 ```
 
-The first step is to build a custom Command Central Builder image for a specific release.
+The first step is to build a custom Command Central Builder image for a specific release using
+one of the following repository type setup:
+1. Connecting to master repositories
 
 ## Building the Builder using master repositories on Empower SDC
 
 > NOTE: Use this option if you plan to run Docker builds on a box that has internet access to Empower SDC
 
-> IMPORTANT: You must provide Empower SDC credentials and a URL accessible .zip file with Software AG licenses
+> IMPORTANT: You must provide Empower SDC credentials and update `sagdevops-templates/licenses/licenses.zip` file with Software AG licenses for Linux OS
 
-Build base images for `10.3` release by providing Empower SDC credentials and URL to a .zip file with Software AG license keys:
+Build base images for `10.3` release by providing Empower SDC credentials:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
@@ -38,7 +40,6 @@ cd /path/to/sagdevops-templates/infrastructure
 TAG=10.3 \
 REPO_USERNAME=you@company.com \
 REPO_PASSWORD=empowerPassword \
-LICENSES_URL=http://host/licenses.zip \
 docker-compose -f docker-compose.yml -f 10.3.master.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
@@ -52,7 +53,6 @@ cd /path/to/sagdevops-templates/infrastructure
 TAG=10.1 \
 REPO_USERNAME=you@company.com \
 REPO_PASSWORD=empowerPassword \
-LICENSES_URL=http://host/licenses.zip \
 docker-compose -f docker-compose.yml -f 10.1.master.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
@@ -64,8 +64,7 @@ List infrastructure images using `docker images` command.
 
 > NOTE: Use this option if you plan to run Docker builds on a box that has access to Command Central MIRROR repositories
 
-> IMPORTANT: You must provide MIRROR repository URLs, credentials and a URL accessible .zip file with Software AG licenses
-
+> IMPORTANT: You must provide MIRROR repository URLs, credentials and update `sagdevops-templates/licenses/licenses.zip` file with Software AG licenses for Linux OS
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
@@ -77,7 +76,6 @@ REPO_PRODUCT_URL=http://CCHOST:8092/products-10.3/repository \
 REPO_FIX_URL=http://CCHOST:8092/fix-fixes-10.3/repository \
 CC_INSTALLER_URL=http://CCHOST:8090/cce/provisioning/bootstrap/installers \
 CC_INSTALLER=cc-def-10.3-fix1-lnxamd64 \
-LICENSES_URL=http://host/licenses.zip \
 docker-compose -f docker-compose.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
@@ -91,27 +89,18 @@ For example, build infrastructure images for `10.3` release:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
+export REPO_HOST=aquarius-dae.eur.ad.sag
 
-REPO_HOST=aquarius-dae.eur.ad.sag \
-REPO_PRODUCT=103oct2018_SIC \
-docker-compose -f docker-compose.yml -f staging.yml build
+docker-compose -f docker-compose.yml -f staging.yml -f 10.3.staging.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
+
+docker-compose -f docker-compose.yml -f staging.yml -f 10.1.staging.yml build
+...
+Successfully tagged softwareag/commandcentral-builder:10.1
 ```
 
-List images using `docker images` command:
-
-```bash
-docker images
-REPOSITORY                                                       TAG                 IMAGE ID            CREATED             SIZE
-softwareag/commandcentral-builder                                10.3                4afdd57372c5        20 minutes ago      1.56GB
-softwareag/commandcentral-node                                   10.3                4a7783a519ff        22 minutes ago      837MB
-<none>                                                           <none>              05ba94852839        23 minutes ago      1.4GB
-softwareag/java                                                  10.3                b9b27276a4ef        34 minutes ago      363MB
-softwareag/base                                                  10.3                f31e3379f021        34 minutes ago      200MB
-store/softwareag/commandcentral-server                           10.3                7ded9b5fc0d9        2 days ago          936MB
-centos                                                           7                   5182e96772bf        6 weeks ago         200MB
-```
+List images using `docker images` command.
 
 ## Building product images
 
@@ -185,9 +174,22 @@ See your container auto-registered in Command Central as a managed node availabl
 
 ## Pushing containers to the registry
 
+> IMPORTANT: create appropriate repositories on your Docker registry before you pushing images
+
+Point to a remote Docker registry and organization using `REG` environment variable, the build and push your images, for example:
+
 ```bash
+export REG=myregistory:4443/sagdevops
+
 cd /path/to/sagdevops-templates/containers
+docker-compose build universal-messaging
 docker-compose push universal-messaging
+
+cd /path/to/sagdevops-templates/infrastructure
+docker-compose build ...
+docker-compose push
 ```
+
+Now you can use these images from other hosts.
 
 Next: [[Enabling Docker build support]]
