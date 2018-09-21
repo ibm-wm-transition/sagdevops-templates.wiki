@@ -1,22 +1,38 @@
-> The development is currently supported for 10.3 release only. Older releases will be added soon
+## Getting ready
 
-Get the source code from the *develop* branch:
+There are two options to set up a local dev and test environment:
+
+1. Build all the infrastructure images locally
+2. Download infrastructure images prepared by somebody else in your organization
+
+### Building your own infrastructure images
+
+See [[Building Command Central Docker builder images]]
+
+### Download infrastructure images from a Docker repository
+
+Point to the internal Docker repository that contains the infrastructure images and pull them. 
+For example:
 
 ```bash
-git clone -b develop https://github.com/SoftwareAG/sagdevops-templates.git
-cd sagdevops-templates
+cd /path/to/sagdevops-templates
+
+# images and tag for Command Central core images
+export CC_TAG=10.3
+export CC_REG=daerepository03.eur.ad.sag:4443/sagdevops
+
+# images and tag for infrastructure and Command Central builder images
+export TAG=10.3
+export REG=daerepository03.eur.ad.sag:4443/ccdevops
+
+docker-compose pull
 ```
 
-Initialize Command Central dev server for the target release, optionally pointing to
-the closest internal repository host:
+## Starting Command Central builder container
+
+Run the Command Central builder container:
 
 ```bash
-export TAG=10.3
-export REPO_HOST=aquarius-dae.eur.ad.sag
-export REPO_PRODUCT=SuiteInt
-export REPO_FIX=QARepo
-
-docker-compose pull cc
 docker-compose up -d cc
 docker-compose logs -f cc
 ...
