@@ -1,9 +1,10 @@
 1. [[Overview]]
 2. [[Importing templates library]]
 3. [[Using default templates]]
+4. [[Building default Docker images]]
+---
 4. [[Contributing]]
 5. [[Setting up dev environment]]
-6. [[Running existing templates]]
+6. [[Testing existing templates]]
 7. [[Creating new templates]]
-8. [[Building default Docker images]]
 9. [[Creating new Docker images]]
