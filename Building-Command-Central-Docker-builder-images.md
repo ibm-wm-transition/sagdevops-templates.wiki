@@ -17,10 +17,10 @@ docker pull store/softwareag/commandcentral-server:10.3
 
 ## Getting project source code
 
-Clone source code repository using the `develop` branch:
+Clone source code repository:
 
 ```bash
-git clone -b develop https://github.com/SoftwareAG/sagdevops-templates.git
+git clone https://github.com/SoftwareAG/sagdevops-templates.git
 cd sagdevops-templates
 ```
 
