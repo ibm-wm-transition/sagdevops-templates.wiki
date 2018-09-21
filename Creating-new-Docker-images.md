@@ -2,18 +2,18 @@
 
 > IMPORTANT: make sure you can build default container images from this project before adding new ones
 
-You need to create:
+To build a new Docker image you need to create:
 
 * Dockerfile
 * entrypoint.sh
 
-Create a new folder under `sagdevops-templates/containers` folder with the name of your container, for example `my-image`:
+Create a new folder under `/path/to/sagdevops-templates/containers` folder with the name of your new Docker image, for example `my-image`:
 
 ```
 containers/
-  my-image/
-    Dockerfile
-    entrypoint.sh
+  my-image/        # folder for the new image
+    Dockerfile     # need to create
+    entrypoint.sh  # need to create
 ```
 
 ## Creating Dockerfile
