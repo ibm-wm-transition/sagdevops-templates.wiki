@@ -22,8 +22,9 @@ git clone https://github.com/<YOUR_ACCOUNT>/sagdevops-templates.git
 For more elaborate changes you need to set up a local development environment.
 
 Requirements:
-1. Docker engine for Windows, Linux or Mac
-2. Internet access
-3. GitHub account
+1. Internet access
+2. GitHub account
+3. Docker engine for Linux, Mac or Windows
+4. Bash shell, if you're on Windows. GitBash will work.
 
 Next: [[Setting up dev environment]]
