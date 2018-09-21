@@ -50,4 +50,4 @@ docker-compose port cc 8091
 
 Your dev environment is ready!
 
-Next: try [[Running existing templates]]
+Next: try [[Testing existing templates]]
