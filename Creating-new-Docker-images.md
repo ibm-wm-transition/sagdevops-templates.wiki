@@ -20,7 +20,7 @@ containers/
 
 The Dockerfile is required to run the Docker build.
 
-Create `Dockerfile` in the `containers\my-image' folder with the following minimal content:
+Create `Dockerfile` in the `containers\my-image` folder with the following minimal content:
 
 ```Dockerfile
 ARG BUILDER_IMAGE
