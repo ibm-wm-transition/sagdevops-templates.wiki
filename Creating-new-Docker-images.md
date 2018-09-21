@@ -103,18 +103,9 @@ cd /path/to/sagdevops-templates/containers
 docker-compose build my-image
 ```
 
-## Running the container from the new image
+## Unit testing the Docker image
 
-```bash
-cd /path/to/sagdevops-templates/containers
-docker-compose up -d my-image
-docker-compose ps
-docker-compose logs -f my-image
-```
-
-## Testing the container image
-
-Templates in the default library come with `test.sh` smoke test scripts. To ensure the built image is functionaly use this test to run as part of the Docker image build. Modify Dockerfile RUN instruction to invoke the `test.sh` script:
+Templates in the default library come with `test.sh` smoke test scripts. To ensure the built image is functional, use this test to run as part of the Docker image build. Modify Dockerfile `RUN` instruction to invoke the `test.sh` script:
 
 ```Dockerfile
 RUN $CC_HOME/provision.sh $TEMPLATE && \
@@ -124,3 +115,19 @@ RUN $CC_HOME/provision.sh $TEMPLATE && \
 
 > IMPORTANT: the `$CC_HOME/profiles/CCE/data/templates/composite/$TEMPLATE/test.sh` must exist in the commandcenter-builder image
 
+Now `docker-compose build my-image` will build and unit test the image.
+
+## Running and testing the container
+
+```bash
+cd /path/to/sagdevops-templates/containers
+docker-compose up -d my-image
+docker-compose ps
+docker-compose logs -f my-image
+```
+
+Test the product with the running container, for example, call the product REST API:
+
+```bash
+curl -u Administrator:manage http://`docker-compose port my-image 8092`/spm/
+```
