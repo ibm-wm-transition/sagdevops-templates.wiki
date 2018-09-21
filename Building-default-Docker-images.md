@@ -197,4 +197,4 @@ docker-compose push
 
 Now you can use these images from other hosts.
 
-Next: [[Enabling Docker build support]]
+Next: [[Creating new Docker images]]
