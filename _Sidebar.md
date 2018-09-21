@@ -1,10 +1,14 @@
-1. [[Overview]]
-2. [[Importing templates library]]
-3. [[Using default templates]]
-4. [[Building default Docker images]]
+* [[Overview]]
+* [[Importing templates library]]
+* [[Using default templates]]
+* [[Building Command Central Docker builder images]]
+* [[Building default Docker images]]
+
 ---
-4. [[Contributing]]
-5. [[Setting up dev environment]]
-6. [[Testing existing templates]]
-7. [[Creating new templates]]
-9. [[Creating new Docker images]]
+
+* [[Contributing]]
+* [[Building Command Central Docker builder images]]
+* [[Setting up dev environment]]
+* [[Testing existing templates]]
+* [[Creating new templates]]
+* [[Creating new Docker images]]
