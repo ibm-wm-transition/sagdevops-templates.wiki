@@ -6,4 +6,4 @@
 6. [[Running existing templates]]
 7. [[Creating new templates]]
 8. [[Building default Docker images]]
-9. [[Enabling Docker build support]]
+9. [[Creating new Docker images]]
