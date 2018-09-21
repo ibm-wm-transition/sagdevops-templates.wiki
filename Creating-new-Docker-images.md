@@ -41,9 +41,9 @@ COPY --from=builder --chown=1724:1724 $SAG_HOME/ $SAG_HOME/
 # ENTRYPOINT $SAG_HOME/entrypoint.sh
 ```
 
-IMPORTANT: Replace `<TEMPLATE_ALIAS>` with the template alias from the template library, e.g. `sag-spm-config`
+> IMPORTANT: Replace `<TEMPLATE_ALIAS>` with the template alias from the template library, e.g. `sag-spm-config`
 
-At some point you will add additional instructions to the Dockerfile:
+At some point you will likely add additional instructions to the `Dockerfile`:
 
 * ENV variables necessary for your product to run or to allow customization
 * EXPOSE ports that your product runtime opens up
