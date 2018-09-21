@@ -79,7 +79,7 @@ See your container auto-registered in Command Central as a managed node availabl
 Point to a remote Docker registry and organization using `REG` environment variable, the build and push your images, for example:
 
 ```bash
-export REG=myregistory:4443/sagdevops
+export REG=my.registry:4443/sagdevops
 
 cd /path/to/sagdevops-templates/containers
 docker-compose build universal-messaging
