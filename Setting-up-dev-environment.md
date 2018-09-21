@@ -9,7 +9,7 @@ There are two options to set up a local dev and test environment:
 
 See [[Building Command Central Docker builder images]]
 
-### Download infrastructure images from a Docker repository
+### Downloading infrastructure images from a Docker repository
 
 Point to the internal Docker repository that contains the infrastructure images and pull them. 
 For example:
