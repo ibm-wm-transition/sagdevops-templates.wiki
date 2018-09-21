@@ -1,3 +1,7 @@
+## Getting ready
+
+Make sure you complete [[Building Command Central Docker builder images]] steps first.
+
 ## Building product images
 
 Build container images using `docker-compose build` command, optionally specifying one or more container images to build. For example, to build the Universal Messaging container image run:
