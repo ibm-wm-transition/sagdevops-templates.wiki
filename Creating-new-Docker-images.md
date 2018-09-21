@@ -57,7 +57,7 @@ Your container needs a script that will start the main container process. Such s
 For example, for Common Platform based products it is `$SAG_HOME/profiles/<name>/bin/console.sh`
 However, you may want to provide a customized startup script for your container.
 
-Create `entrypoint.sh` script: 
+Create `entrypoint.sh` script in the `containers\my-image` folder: 
 
 ```bash
 # required for managed containers!
