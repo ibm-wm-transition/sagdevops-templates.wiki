@@ -94,7 +94,7 @@ Successfully tagged softwareag/commandcentral-builder:10.1
 ## Building the Builder using Software AG internal mirrors on AQU servers
 
 Point to the closest internal mirror server host and a sandbox on the AQU server.
-For example, build infrastructure images for `10.3` and `10.1 releases:
+For example, build infrastructure images for `10.3` and `10.1` releases:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
