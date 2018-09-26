@@ -19,11 +19,11 @@ cd /path/to/sagdevops-templates
 
 # images and tag for Command Central core images
 export CC_TAG=10.3
-export CC_REG=daerepository03.eur.ad.sag:4443/sagdevops
+export CC_REG=daerepository03.eur.ad.sag:4443/ccdevops
 
 # images and tag for infrastructure and Command Central builder images
 export TAG=10.3
-export REG=daerepository03.eur.ad.sag:4443/ccdevops
+export REG=daerepository03.eur.ad.sag:4443/sagdevops
 
 docker-compose pull
 ```
