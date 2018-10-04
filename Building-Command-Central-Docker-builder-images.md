@@ -101,6 +101,11 @@ cd /path/to/sagdevops-templates/infrastructure
 
 export REPO_HOST=aquarius-dae.eur.ad.sag
 
+# optionally control which fix repository to use, if not GA_Fix_Repo
+# export REPO_FIX=QARepo
+# optionally control which version of the installer to use, if not the latest GA
+# export CC_INSTALLER=cc-def-10.3-fix1-lnxamd64
+
 docker-compose -f docker-compose.yml -f staging.yml -f 10.3.staging.yml build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
