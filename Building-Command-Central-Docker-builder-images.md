@@ -1,6 +1,6 @@
 > IMPORTANT: these instructions are for Command Central 10.3 (October 2018) release
 
-For developing and testing templates or building Docker images you need to build custom Command Central Docker builder images.
+For building Docker images you need to build custom Command Central Docker builder images.
 
 ## Download official Command Central Docker images from the Docker Store
 
@@ -33,7 +33,7 @@ one of the following repository type connections:
 
 Currently, the supported releases are: 10.1, 10.2 and 10.3
 
-## Building the Builder using Master repositories on Empower SDC
+## Building the Builder using MASTER repositories on Empower SDC
 
 Use this option if you plan to run Docker builds on a box that has the Internet access to Empower SDC.
 
@@ -44,10 +44,13 @@ Build infrastructure images for `10.3` release:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
+export EMPOWER_USR=you@company.com
+export EMPOWER_PSW=empowerPassword
+export COMPOSE_FILE=docker-compose.yml:master.yml
+
 TAG=10.3 \
-EMPOWER_USR=you@company.com \
-EMPOWER_PSW=empowerPassword \
-docker-compose -f docker-compose.yml -f 10.3.master.yml build
+REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM103/repository/ \
+docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
 ```
@@ -57,17 +60,20 @@ Build base images for `10.1` release:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
+export EMPOWER_USR=you@company.com
+export EMPOWER_PSW=empowerPassword
+export COMPOSE_FILE=docker-compose.yml:master.yml
+
 TAG=10.1 \
-EMPOWER_USR=you@company.com \
-EMPOWER_PSW=empowerPassword \
-docker-compose -f docker-compose.yml -f 10.1.master.yml build
+REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM101/repository/ \
+docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
 
 Use `docker images` command to list generated images.
 
-## Building the Builder using Mirrors on your network
+## Building the Builder using MIRROR repositories on your network
 
 Use this option if you plan to run Docker builds on a box that has access to Command Central Mirror repositories.
 
@@ -83,9 +89,7 @@ REPO_USERNAME=Administrator \
 REPO_PASSWORD=manage \
 REPO_PRODUCT_URL=http://CCHOST:8092/products-10.1/repository \
 REPO_FIX_URL=http://CCHOST:8092/fix-fixes-10.1/repository \
-CC_INSTALLER_URL=http://CCHOST:8090/cce/provisioning/bootstrap/installers \
-CC_INSTALLER=cc-def-10.1-fix12-lnxamd64 \
-docker-compose -f docker-compose.yml build
+docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
@@ -94,23 +98,25 @@ Successfully tagged softwareag/commandcentral-builder:10.1
 ## Building the Builder using Software AG internal mirrors on AQU servers
 
 Point to the closest internal mirror server host and a sandbox on the AQU server.
-For example, build infrastructure images for `10.3` and `10.1` releases:
+For example, build infrastructure images for `10.3`:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
-export REPO_HOST=aquarius-dae.eur.ad.sag
-
-# optionally control which fix repository to use, if not GA_Fix_Repo
-# export REPO_FIX=QARepo
-# optionally control which version of the installer to use, if not the latest GA
-# export CC_INSTALLER=cc-def-10.3-fix1-lnxamd64
-
-docker-compose -f docker-compose.yml -f staging.yml -f 10.3.staging.yml build
+TAG=10.3 \
+REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserve103oct2018_SIC/repository/ \
+REPO_FIX_URL=http://aquarius-dae.ame.ad.sag/updates/GA_Fix_Repo \
+COMPOSE_FILE=docker-compose.yml:staging.yml \
+docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
+``
 
-docker-compose -f docker-compose.yml -f staging.yml -f 10.1.staging.yml build
+For `10.1` release:
+
+```bash
+COMPOSE_FILE=docker-compose.yml:staging.yml:10.1.staging.yml \
+docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
