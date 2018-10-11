@@ -44,11 +44,9 @@ Build infrastructure images for `10.3` release:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
-export EMPOWER_USR=you@company.com
-export EMPOWER_PSW=empowerPassword
-export COMPOSE_FILE=docker-compose.yml:master.yml
-
 TAG=10.3 \
+REPO_USERNAME=you@company.com \
+REPO_PASSWORD=empowerPassword \
 REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM103/repository/ \
 docker-compose build
 ...
@@ -60,11 +58,9 @@ Build base images for `10.1` release:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
-export EMPOWER_USR=you@company.com
-export EMPOWER_PSW=empowerPassword
-export COMPOSE_FILE=docker-compose.yml:master.yml
-
 TAG=10.1 \
+REPO_USERNAME=you@company.com \
+REPO_PASSWORD=empowerPassword \
 REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM101/repository/ \
 docker-compose build
 ...
