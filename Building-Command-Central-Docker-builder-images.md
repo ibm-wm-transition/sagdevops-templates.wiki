@@ -106,7 +106,7 @@ COMPOSE_FILE=docker-compose.yml:staging.yml \
 docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
-``
+```
 
 For `10.1` release:
 
