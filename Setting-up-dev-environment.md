@@ -18,12 +18,15 @@ For example:
 cd /path/to/sagdevops-templates
 
 # images and tag for Command Central core images
-export CC_TAG=10.3
+export CC_TAG=10.3.0.1
 export CC_REG=daerepository03.eur.ad.sag:4443/ccdevops
 
-# images and tag for infrastructure and Command Central builder images
-export TAG=10.3
-export REG=daerepository03.eur.ad.sag:4443/sagdevops
+# 
+export REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserveSIC_103oct2018/repository
+export REPO_FIX_URL=http://aquarius-va.ame.ad.sag/updates/QARepo
+export CC_INSTALLER_URL=http://aquarius-dae.eur.ad.sag/PDShare/cc
+export CC_INSTALLER=cc-def-10.3-fix1-lnxamd64
+export LICENSES_URL=http://irepo.eur.ad.sag/projects/DEVOPS/repos/command-central/raw/licenses/sag10-rnd-lnx-licenses.zip?at=refs%2Fheads%2Fmaster
 
 docker-compose pull
 ```
