@@ -102,6 +102,7 @@ cd /path/to/sagdevops-templates/infrastructure
 TAG=10.3 \
 REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserve103oct2018_SIC/repository/ \
 REPO_FIX_URL=http://aquarius-dae.eur.ad.sag/updates/GA_Fix_Repo \
+COMPOSE_FILE=docker-compose.yml:staging.yml:10.3.staging.yml \
 docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
@@ -110,6 +111,7 @@ Successfully tagged softwareag/commandcentral-builder:10.3
 For `10.1` release:
 
 ```bash
+TAG=10.1 \
 COMPOSE_FILE=docker-compose.yml:staging.yml:10.1.staging.yml \
 docker-compose build
 ...
