@@ -118,4 +118,14 @@ docker-compose build
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
 
+For `10.4` release:
+
+```bash
+TAG=10.4 \
+COMPOSE_FILE=docker-compose.yml:staging.yml:10.4.staging.yml \
+docker-compose build
+...
+Successfully tagged softwareag/commandcentral-builder:10.4
+```
+
 List images using `docker images` command.
