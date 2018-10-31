@@ -45,10 +45,10 @@ Build infrastructure images for `10.3` release:
 cd /path/to/sagdevops-templates/infrastructure
 
 TAG=10.3 \
-REPO_USERNAME=you@company.com \
-REPO_PASSWORD=empowerPassword \
-REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM103/repository/ \
-docker-compose build
+EMPOWER_USR=you@company.com \
+EMPOWER_PSW=empowerPassword \
+COMPOSE_FILE=docker-compose.yml:master.yml:10.3.master.yml \
+docker-compose build --pull --no-cache
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
 ```
@@ -59,10 +59,10 @@ Build base images for `10.1` release:
 cd /path/to/sagdevops-templates/infrastructure
 
 TAG=10.1 \
-REPO_USERNAME=you@company.com \
-REPO_PASSWORD=empowerPassword \
-REPO_PRODUCT_URL=http://sdc.softwareag.com/dataservewebM101/repository/ \
-docker-compose build
+EMPOWER_USR=you@company.com \
+EMPOWER_PSW=empowerPassword \
+COMPOSE_FILE=docker-compose.yml:master.yml:10.1.master.yml \
+docker-compose build --pull --no-cache
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
