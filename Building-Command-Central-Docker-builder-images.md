@@ -48,7 +48,7 @@ TAG=10.3 \
 EMPOWER_USR=you@company.com \
 EMPOWER_PSW=empowerPassword \
 COMPOSE_FILE=docker-compose.yml:master.yml:10.3.master.yml \
-docker-compose build --pull --no-cache
+docker-compose build --no-cache
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
 ```
