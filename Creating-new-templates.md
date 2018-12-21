@@ -133,5 +133,6 @@ sagcc exec templates composite apply sag-mytemplate nodes=node \
 
 7. Commit to your forked repo
 
+8. Please develop the template according to the [[Template requirements and guidelines]]
 
-8. Open pull request against the main repo
+9. Open pull request against the main repo
