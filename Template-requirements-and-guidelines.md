@@ -38,3 +38,80 @@
 * SHOULD include additional, optional configuration as *-config inline template that can be easily activated
 * SHOULD include comments (#) for all lines/properties that are not self-explanatory
 * SHOULD use 2 spaces for indentation
+
+# Example
+
+```yaml
+alias: sag-myprod-server
+description: My product standalone server
+ 
+dslVersion: "1.1"
+version: "1.0"
+environments:
+  default:
+    release.major: 10                                                   # release major version number
+    os.platform:   ${}                                                  # OS platform code: w64|lnxamd64|osx
+ 
+    myprod.myproductid.license.key: "*_MYP_${release.major}.*_*_${os.platform}" # License key to use
+    myprod.fixes: ALL                                                   # Fixes to install. ALL by default
+    myprod.patches: []                                                  # Support patches to install. None by default
+    myprod.instance.name: default                                       # Instance name
+    myprod.http.port:  1234                                             # HTTP port number
+    myprod.https.port: 1235                                             # HTTPS port number
+    myprod.credentials: DEFAULT_ADMINISTRATOR                           # Administrator credentials
+    myprod.memory.init: 128                                             # Minimum MB to run
+    myprod.memory.max:  256                                             # Maximum MB to run
+    myprod.foo:         bar                                             # foo configuration property
+ 
+layers:
+  runtime:                                                              # Main runtime layer
+    productRepo: ${repo.product}                                        # Product repository to install from
+    fixRepo:     ${repo.fix}                                            # Fix repository to install from
+    templates:
+      - myprod-server                                                   # Required template
+      # - myprod-config                                                 # Optional configurations
+ 
+templates:
+  myprod-server:
+    description: |
+      Install, patch My Product, create, update or migrate instance
+      and most critical configuration
+    licenses:
+      "MyProduct/licenseKey.xml": ${myprod.myproductid.license.key}     # Copy license file for My Product
+    fixes: ${myprod.fixes}                                              # Install My Product fixes
+    patches: []                                                         # Install support patches, none by default
+    products:                                                           # Install products
+      myProductOptionalComponentId:                                     # My Product | Optional Component
+      myMainProductId:                                                  # My Product | Server
+        ${myprod.instance.name}:                                        # Create, update or migrate main run-time instance
+          http.port:    ${myprod.http.port}                             # HTTP port for new instance
+          https.port:   ${myprod.https.port}                            # HTTPS port for for new instance
+          license.file: MyProduct/licenseKey.xml                        # License key file
+          # other.param: value
+           
+          configuration:                                                # Run-time instance config for create/update and after migration
+            MYP-${instance.name}:                                       # Run-time instance id
+              COMMON-MEMORY:                                            # JVM memory configuration type
+                COMMON-MEMORY:                                          # JVM memory configuration instance
+                  InitSize: ${myprod.memory.init}                       # Initial memory
+                  MaxSize:  ${myprod.memory.max}                        # Maximum memory
+            MyP-${instance.name}                                        # Instance component
+              COMMON-SYSPRPOS:                                          # Generic tuneup properties
+                COMMON-SYSPROPS-CATEGORY1: |                            # Configuration instance for Category1
+                  VeryImportantProperty: ${myprod.foo}                  # Property that is very important
+             
+  myprod-config:
+    description: Additional and optional configurations
+    products:
+      myMainProductId:                                                  # My Product | Server
+        ${myprod.instance.name}:                                        # Update main run-time instance
+            MyP-${instance.name}                                        # Instance component
+              COMMON-SYSPRPOS:                                          # Generic tuneup properties
+                COMMON-SYSPROPS-CATEGORY2: |                            # Configuration instance for Category2
+                  NotVeryImportantProperty: exampleValue                # This property controls foo
+                  AnotherProperty: "someValue"                          # This property controls bar
+ 
+provision:
+  default:
+    runtime: ${nodes} 
+```
