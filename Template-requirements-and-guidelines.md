@@ -1,4 +1,4 @@
-# Requirements for each template
+# Requirements for each template.yaml
 
 * Alias MUST start with `sag-<product>`
 * MUST have a short `description:`
