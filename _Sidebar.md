@@ -11,4 +11,5 @@
 * [[Setting up dev environment]]
 * [[Testing existing templates]]
 * [[Creating new templates]]
+* [[Template requirements and guidelines]]
 * [[Creating new Docker images]]
