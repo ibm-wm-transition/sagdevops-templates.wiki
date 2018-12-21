@@ -1,4 +1,9 @@
+## Before you start
+
+> IMPORTANT: make sure you're familiar with [template development guide](https://github.com/SoftwareAG/sagdevops-template-dev-guide/wiki)
+
 ## Getting started
+
 
 Let's create `sag-mytemplate` template!
 
