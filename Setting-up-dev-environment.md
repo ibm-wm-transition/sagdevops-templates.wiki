@@ -24,7 +24,9 @@ export TAG=10.3
 export REG=daerepository03.eur.ad.sag:4443/sagdevops
 
 export REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserve103oct2018_SIC/repository
+export REPO_PRODUCT_NAME=products
 export REPO_FIX_URL=http://aquarius-va.ame.ad.sag/updates/QARepo
+export REPO_FIX_NAME=fixes
 export LICENSES_URL=http://irepo.eur.ad.sag/projects/DEVOPS/repos/command-central/raw/licenses/sag10-rnd-lnx-licenses.zip?at=refs%2Fheads%2Fmaster
 
 docker-compose pull
