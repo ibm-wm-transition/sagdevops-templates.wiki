@@ -12,4 +12,5 @@
 * [[Testing existing templates]]
 * [[Creating new templates]]
 * [[Template requirements and guidelines]]
+* [[Generating Assets from composite templates]]
 * [[Creating new Docker images]]
