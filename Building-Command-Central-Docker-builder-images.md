@@ -31,7 +31,7 @@ one of the following repository type connections:
 2. Connection to local mirror repositories hosted in your network
 3. Connecting to internal mirror repositories within Software AG network
 
-Currently, the supported releases are: 10.1, 10.2 and 10.3
+Currently, the supported releases are: 10.1, 10.2, 10.3 and 10.4
 
 ## Building the Builder using MASTER repositories on Empower SDC
 
@@ -39,15 +39,32 @@ Use this option if you plan to run Docker builds on a box that has the Internet 
 
 > IMPORTANT: Provide Empower SDC credentials and update `sagdevops-templates/licenses/licenses.zip` file with Software AG licenses for Linux
 
+Build infrastructure images for `10.4` release:
+
+```bash
+cd /path/to/sagdevops-templates/infrastructure
+
+CC_TAG=10.4 \
+TAG=10.4 \
+EMPOWER_USR=you@company.com \
+EMPOWER_PSW=empowerPassword \
+COMPOSE_FILE=docker-compose.yml:master.yml:${CC_TAG}.master.yml \
+docker-compose build --no-cache
+...
+Successfully tagged softwareag/commandcentral-builder:10.4
+```
+
+
 Build infrastructure images for `10.3` release:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
+CC_TAG=10.3 \
 TAG=10.3 \
 EMPOWER_USR=you@company.com \
 EMPOWER_PSW=empowerPassword \
-COMPOSE_FILE=docker-compose.yml:master.yml:10.3.master.yml \
+COMPOSE_FILE=docker-compose.yml:master.yml:${CC_TAG}.master.yml \
 docker-compose build --no-cache
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
@@ -58,10 +75,11 @@ Build base images for `10.1` release:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
+CC_TAG=10.1 \
 TAG=10.1 \
 EMPOWER_USR=you@company.com \
 EMPOWER_PSW=empowerPassword \
-COMPOSE_FILE=docker-compose.yml:master.yml:10.1.master.yml \
+COMPOSE_FILE=docker-compose.yml:master.yml:${CC_TAG}.master.yml \
 docker-compose build --pull --no-cache
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
@@ -99,10 +117,11 @@ For example, build infrastructure images for `10.3`:
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
+CC_TAG=10.3 \
 TAG=10.3 \
 REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserve103oct2018_SIC/repository/ \
 REPO_FIX_URL=http://aquarius-dae.eur.ad.sag/updates/GA_Fix_Repo \
-COMPOSE_FILE=docker-compose.yml:staging.yml:10.3.staging.yml \
+COMPOSE_FILE=docker-compose.yml:staging.yml:${CC_TAG}.staging.yml \
 docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.3
@@ -111,8 +130,9 @@ Successfully tagged softwareag/commandcentral-builder:10.3
 For `10.1` release:
 
 ```bash
+CC_TAG=10.1 \
 TAG=10.1 \
-COMPOSE_FILE=docker-compose.yml:staging.yml:10.1.staging.yml \
+COMPOSE_FILE=docker-compose.yml:staging.yml:${CC_TAG}.staging.yml \
 docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.1
@@ -121,8 +141,9 @@ Successfully tagged softwareag/commandcentral-builder:10.1
 For `10.4` release:
 
 ```bash
+CC_TAG=10.4 \
 TAG=10.4 \
-COMPOSE_FILE=docker-compose.yml:staging.yml:10.4.staging.yml \
+COMPOSE_FILE=docker-compose.yml:staging.yml:${CC_TAG}.staging.yml \
 docker-compose build
 ...
 Successfully tagged softwareag/commandcentral-builder:10.4
