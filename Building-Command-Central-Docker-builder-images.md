@@ -138,15 +138,17 @@ docker-compose build
 Successfully tagged softwareag/commandcentral-builder:10.1
 ```
 
-For `10.4` release:
+For `10.5` release:
 
 ```bash
-CC_TAG=10.4 \
-TAG=10.4 \
+CC_TAG=10.5 \
+TAG=10.5 \
+REPO_PRODUCT_URL=http://aquarius-dae.eur.ad.sag/dataserve105oct2019_SIC/repository/ \
+REPO_FIX_URL=http://aquarius-dae.eur.ad.sag/updates/GA_Fix_Repo \
 COMPOSE_FILE=docker-compose.yml:staging.yml:${CC_TAG}.staging.yml \
 docker-compose build
 ...
-Successfully tagged softwareag/commandcentral-builder:10.4
+Successfully tagged softwareag/commandcentral-builder:10.5
 ```
 
 List images using `docker images` command.
