@@ -12,7 +12,7 @@ For building Docker images you need to build custom Command Central Docker build
 docker login
 ...
 
-docker pull store/softwareag/commandcentral-server:10.3
+docker pull store/softwareag/commandcentral-server:10.5
 ```
 
 ## Getting project source code
@@ -31,7 +31,7 @@ one of the following repository type connections:
 2. Connection to local mirror repositories hosted in your network
 3. Connecting to internal mirror repositories within Software AG network
 
-Currently, the supported releases are: 10.1, 10.2, 10.3 and 10.4
+Currently, the supported releases are: 10.1, 10.2, 10.3 and 10.5
 
 ## Building the Builder using MASTER repositories on Empower SDC
 
@@ -39,19 +39,19 @@ Use this option if you plan to run Docker builds on a box that has the Internet 
 
 > IMPORTANT: Provide Empower SDC credentials and update `sagdevops-templates/licenses/licenses.zip` file with Software AG licenses for Linux
 
-Build infrastructure images for `10.4` release:
+Build infrastructure images for `10.5` release:
 
 ```bash
 cd /path/to/sagdevops-templates/infrastructure
 
-CC_TAG=10.4 \
-TAG=10.4 \
+CC_TAG=10.5 \
+TAG=10.5 \
 EMPOWER_USR=you@company.com \
 EMPOWER_PSW=empowerPassword \
 COMPOSE_FILE=docker-compose.yml:master.yml:${CC_TAG}.master.yml \
 docker-compose build --no-cache
 ...
-Successfully tagged softwareag/commandcentral-builder:10.4
+Successfully tagged softwareag/commandcentral-builder:10.5
 ```
 
 
