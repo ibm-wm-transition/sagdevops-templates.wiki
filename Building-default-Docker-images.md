@@ -8,9 +8,9 @@ Build container images using `docker-compose build` command, optionally specifyi
 
 ```bash
 cd /path/to/sagdevops-templates/containers
-docker-compose build universal-messaging
+CC_TAG=10.5 TAG=10.5 docker-compose build universal-messaging
 ...
-Successfully tagged softwareag/universal-messaging:10.3
+Successfully tagged softwareag/universal-messaging:10.5
 ```
 
 See newly created images using `docker images` command:
@@ -18,7 +18,7 @@ See newly created images using `docker images` command:
 ```bash
 docker images
 REPOSITORY                                                   TAG  IMAGE ID     CREATED         SIZE
-softwareag/universal-messaging                               10.3 8dde63d09fe4 12 minutes ago  803MB
+softwareag/universal-messaging                               10.5 8dde63d09fe4 12 minutes ago  803MB
 ```
 
 ### Known issues
@@ -64,7 +64,7 @@ Launch containers using `docker-compose up` command. Optionally specify the cont
 
 ```bash
 cd /path/to/sagdevops-templates/containers
-docker-compose up -d universal-messaging
+CC_TAG=10.5 TAG=10.5 docker-compose up -d universal-messaging
 ```
 
 Open Command Central Web UI at https://`docker-compose port cc 8091`
