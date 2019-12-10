@@ -1,5 +1,3 @@
-> IMPORTANT: these instructions are for Command Central 10.3 (October 2018) release
-
 For building Docker images you need to build custom Command Central Docker builder images.
 
 ## Download official Command Central Docker images from the Docker Store
