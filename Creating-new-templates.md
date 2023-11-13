@@ -35,11 +35,7 @@ provision:
     runtime: ${nodes} # apply to selected nodes
 
 ```
-4. Test template application from the project root:
-
-```bash
-./provisionw sag-mytemplate
-```
+4. Import, apply and test template application 
 
 5. Add a smoke test as `templates/sag-mytemplate/test.sh`. The smoke test should validate the template application by asserting the following aspects:
 
@@ -88,11 +84,8 @@ echo "TEST SUCCESSFUL"
 
 > TIP: Please see `test.sh` shipped with other templates for a reference implementation
 
-Perform template application which will automatically execute `test.sh` at the end:
+Perform template application and  execute `test.sh` at the end:
 
-```bash
-./provisionw sag-mytemplate
-```
 
 6. Add `templates/sag-mytemplate/README.md`. 
 
