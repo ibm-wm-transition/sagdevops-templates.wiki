@@ -3,7 +3,6 @@ You can contribute to the template library in many ways:
 * Modify `README.md` and add comments to existing `template.yaml` files to improve documentation
 * Add or update `template.yaml` files to add new products coverage or improve template quality or depth
 * Add or update `test.sh` files to add or improve test coverage for templates
-* Add or update `Dockerfile` to enable or improve containerization support for products
 
 ## Getting Started
 
@@ -14,7 +13,6 @@ For more elaborate changes you need to set up a local development environment.
 Requirements:
 1. Internet access
 2. GitHub account
-3. Docker engine for Linux, Mac or Windows
 4. Bash shell, if you're on Windows. GitBash will work.
 
 ## General process
